@@ -1,45 +1,57 @@
 <!DOCTYPE html>
-<html lang=""en">
+<html lang="en">
 <head>
-    <meta charset+"UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Timer</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" her=""style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Timer</title>
+  <!-- Same fonts as the hosted version: Baloo 2 + Caveat -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <!-- This line connects our CSS file (the looks) -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="stage">
-        <input id = "hours" class="time-box" value = "00" maxlength="2">
-        <input id="minutes" class="time-box" value="25" maxlength="2">
-        <input id="seconds" class="time-box" value="00" maxlength="2">
-        <div id="done-message"> time's up!!!! you did it!!!</div>
-        <button id="buzzer"><img src="buzzer.webp" alt="Start / pause"
-
-            <div id="todo-box">
-                <div id="todo-row">
-                    <input id="todo-input" placeholder="write a task...">
-                    <button id = "todo-add>+</button>
-                </div>
-                <ul id="todo-list"></ul> 
-            </div>
-
-            <div id="music-box">
-                <img id="vinyl" src="vinyl.webp" alt="">
-                <div id="track-name"> 
-                </div>
-                <div id="prev-btn">&#9198;</button>
-                    <button id="play-btn">&#9654;</button>
-                    <button id="next-btn">&#9197;</button>>
-                </div>
-                <div id="seek-row">
-                    <span id="now-time"> 0:00</span>
-                    <input id ="sleek" type="range" value="0" min="0" max="100">
-                    <span id="total-time">0:00</span>
-                </div>
-                <audio id="audio"></audio> 
-            </div>
-        </div>
-
-        <script src="script.js"></script>
+  <!-- .stage = the whole page. Your Canva design is its background.
+       Everything else floats on top of it. See style.css. -->
+  <div class="stage">
+    <!-- ===== TIMER ===== -->
+    <!-- 3 boxes sitting on top of your printed __ : __ : __ -->
+    <input id="hours"   class="time-box" value="00" maxlength="2">
+    <input id="minutes" class="time-box" value="25" maxlength="2">
+    <input id="seconds" class="time-box" value="00" maxlength="2">
+    <!-- Shows above the numbers when the timer finishes -->
+    <div id="done-message">time's up! you did it!</div>
+    <!-- ===== BIG RED BUTTON ===== -->
+    <!-- buzzer.webp is your button cut out of the design,
+         so CSS can squash it down when pressed. -->
+    <button id="buzzer"><img src="buzzer.webp" alt="Start / pause"></button>
+    <!-- ===== TO DO LIST (in your mint Extras panel) ===== -->
+    <div id="todo-box">
+      <div id="todo-row">
+        <input id="todo-input" placeholder="write a task...">
+        <button id="todo-add">+</button>
+      </div>
+      <ul id="todo-list"></ul>  <!-- JavaScript puts tasks in here -->
+    </div>
+    <!-- ===== MUSIC PLAYER (in your dark panel) ===== -->
+    <div id="music-box">
+      <!-- vinyl.webp is your record cut out, so it can spin -->
+      <img id="vinyl" src="vinyl.webp" alt="">
+      <div id="track-name">Study Mix 1</div>
+      <div id="music-buttons">
+        <button id="prev-btn">&#9198;</button>  <!-- previous -->
+        <button id="play-btn">&#9654;</button>  <!-- play / pause -->
+        <button id="next-btn">&#9197;</button>  <!-- next -->
+      </div>
+      <div id="seek-row">
+        <span id="now-time">0:00</span>
+        <input id="seek" type="range" value="0" min="0" max="100">
+        <span id="total-time">0:00</span>
+      </div>
+      <audio id="audio"></audio>  <!-- invisible, plays the song -->
+    </div>
+  </div>
+  <!-- This line connects our JavaScript file (the behaviour).
+       It goes LAST so all the HTML above exists before JS runs. -->
+  <script src="script.js"></script>
 </body>
 </html>

@@ -64,4 +64,6 @@ function showTime(){
     showTime();
 
     let tasks = JSON.parse(localStorage.getIten("my-tasks") || "[]");
-    
+    function saveTasks(){
+        let list = $("my-tasks", JSON.stringify(tasks));
+    }

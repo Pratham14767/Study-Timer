@@ -61,3 +61,7 @@ function showTime(){
             startTimer();
         }
     };
+    showTime();
+
+    let tasks = JSON.parse(localStorage.getIten("my-tasks") || "[]");
+    

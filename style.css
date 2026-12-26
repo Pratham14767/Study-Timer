@@ -204,3 +204,40 @@ button:active { transform: scale(0.88); }
   font-weight: bold;
 }
 #seek { flex: 1; accent-color: #e81e2b; cursor: pointer; }
+
+#stats {
+    position: absolute;
+    left: 42%;
+    top: 30%;
+    transform: translate(-50%, -50%);
+    font-size: 3cqw;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#snow {
+    position: absolute;
+    insert: 0;
+    width:100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+#snow-btn {
+    position: absolute;
+    left: 2%;
+    top:3%;
+    z-index: 6;
+    font-size: 24px;
+    background: white;
+    border: 3px solid #06204a;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    autocursor: pointer;
+    transition: transform 0.08s;
+}
+#snow-btn:active { transform: scale(0.9); } /* press-in*/
+#snow-btn.off { opacity: 0.4; filter: grayscale(1);}

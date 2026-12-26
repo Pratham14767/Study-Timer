@@ -1,4 +1,9 @@
-
+// ============================================
+//  STUDY TIMER - all the behaviour in one file
+//  6 sections: 1) Sounds  2) Timer   3) To Do
+//              4) Music   5) Stats   6) Snow
+// ============================================
+// Short helper: $("buzzer") finds the HTML element with id="buzzer"
 function $(id) { return document.getElementById(id); }
 // ---------- 1) BUTTON SOUNDS ----------
 // We MAKE the sounds with code (WebAudio) - no sound files needed.
@@ -25,6 +30,7 @@ function chimeSound() {                               // timer finished
 }
 // ---------- 2) TIMER ----------
 let secondsLeft = 25 * 60; // start at 25 minutes
+let plannedSeconds = 25 * 60; // remembered for stats (section 5)
 let timerRunning = false;
 let timerInterval = null;  // will hold the repeating tick
 // Write secondsLeft into the 3 boxes as HH MM SS
@@ -52,12 +58,14 @@ function tick() {
     stopTimer();
     $("done-message").style.display = "block"; // show "time's up!"
     chimeSound();
+    saveSession(plannedSeconds); // save stats (section 5)
   }
   showTime();
 }
 function startTimer() {
   readTypedTime();
   if (secondsLeft <= 0) return; // nothing to count down
+  plannedSeconds = secondsLeft; // remember length for stats
   $("done-message").style.display = "none";
   timerRunning = true;
   $("buzzer").classList.add("pressed"); // button stays squashed
@@ -191,3 +199,98 @@ $("seek").oninput = function() {
   audio.currentTime = $("seek").value;
 };
 loadTrack(0, false); // load first song, don't autoplay
+// ---------- 5) FOCUS STATS + STREAK ----------
+// Every finished timer is saved in localStorage,
+// so your stats are still there after a refresh.
+let sessions = JSON.parse(localStorage.getItem("sessions") || "[]");
+// Each session looks like: { date: "Fri Dec 26 2026", seconds: 1500 }
+function saveSession(seconds) {
+  sessions.push({ date: new Date().toDateString(), seconds: seconds });
+  localStorage.setItem("sessions", JSON.stringify(sessions));
+  showStats();
+}
+function showStats() {
+  let today = new Date().toDateString();
+  // Only keep sessions from today, then add up their seconds
+  let todays = sessions.filter(s => s.date === today);
+  let totalSec = todays.reduce((sum, s) => sum + s.seconds, 0);
+  // Short timers show seconds, longer ones show minutes
+  let timeText = totalSec >= 60 ? Math.round(totalSec / 60) + " min" : totalSec + " sec";
+  // Streak: count consecutive days ending today.
+  // No session yet today? Start counting from yesterday,
+  // so your streak does not look broken in the morning.
+  let days = [...new Set(sessions.map(s => s.date))];
+  let streak = 0;
+  let check = new Date();
+  if (!days.includes(check.toDateString())) check.setDate(check.getDate() - 1);
+  while (days.includes(check.toDateString())) {
+    streak++;
+    check.setDate(check.getDate() - 1);
+  }
+  let sessionWord = todays.length === 1 ? "session" : "sessions";
+  let dayWord = streak === 1 ? "day" : "days";
+  $("stats").textContent =
+    `today: ${todays.length} ${sessionWord} • ${timeText} • streak: ${streak} ${dayWord}!!!!!!!`;
+}
+showStats(); // show saved stats when the page loads
+// ---------- 6) SNOW (on by default) ----------
+// Snow is ON unless you turned it off before.
+// Your choice is remembered in localStorage.
+let snowCanvas = $("snow");
+let snowCtx = snowCanvas.getContext("2d"); // the drawing pen
+let snowOn = localStorage.getItem("snow") !== "off";
+let snowRunning = false; // true while the draw loop is going
+let flakes = [];
+// Make 120 snowflakes at random spots, sizes and speeds
+function makeFlakes() {
+  snowCanvas.width = snowCanvas.offsetWidth;
+  snowCanvas.height = snowCanvas.offsetHeight;
+  flakes = [];
+  for (let i = 0; i < 120; i++) {
+    flakes.push({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 3 + 1,          // size
+      speed: Math.random() * 1.5 + 0.5,  // fall speed
+      sway: Math.random() * 2            // side-to-side wiggle
+    });
+  }
+}
+// Draw all flakes, move them down a bit, repeat.
+// requestAnimationFrame = "run this again next frame".
+function drawSnow() {
+  if (!snowOn) { snowRunning = false; return; } // loop stops = no lag
+  snowRunning = true;
+  snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  snowCtx.fillStyle = "white";
+  flakes.forEach(function(f) {
+    snowCtx.beginPath();
+    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); // one circle
+    snowCtx.fill();
+    f.y += f.speed;
+    f.x += Math.sin(f.y / 30) * f.sway * 0.3;
+    // Fell off the bottom? Restart at the top
+    if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+  });
+  requestAnimationFrame(drawSnow);
+}
+function updateSnowBtn() {
+  $("snow-btn").classList.toggle("off", !snowOn);
+}
+$("snow-btn").onclick = function() {
+  clickSound();
+  snowOn = !snowOn; // flip true<->false
+  localStorage.setItem("snow", snowOn ? "on" : "off");
+  updateSnowBtn();
+  if (snowOn) {
+    makeFlakes();
+    if (!snowRunning) drawSnow();
+  } else {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  }
+};
+// Window resized? Refit the canvas + flakes to the new size
+window.onresize = makeFlakes;
+makeFlakes();
+updateSnowBtn();
+if (snowOn) drawSnow(); // snow starts falling right away

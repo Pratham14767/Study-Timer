@@ -14,6 +14,8 @@
        Everything else floats on top of it. See style.css. -->
   <div class="stage">
     <!-- ===== TIMER ===== -->
+    <!-- Focus stats: JavaScript fills this in -->
+    <div id="stats">today: 0 sessions • 0 min • streak: 0 days 🔥</div>
     <!-- 3 boxes sitting on top of your printed __ : __ : __ -->
     <input id="hours"   class="time-box" value="00" maxlength="2">
     <input id="minutes" class="time-box" value="25" maxlength="2">
@@ -49,6 +51,11 @@
       </div>
       <audio id="audio"></audio>  <!-- invisible, plays the song -->
     </div>
+    <!-- ===== SNOW (on by default) ===== -->
+    <!-- Canvas = blank layer JavaScript draws snowflakes on.
+         It sits on top, but clicks pass straight through it. -->
+    <canvas id="snow"></canvas>
+    <button id="snow-btn" title="Snow on/off" aria-label="Snow on/off">❄️</button>
   </div>
   <!-- This line connects our JavaScript file (the behaviour).
        It goes LAST so all the HTML above exists before JS runs. -->

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang=""en">
+<head>
+    <meta charset+"UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Timer</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" her=""style.css">
+</head>
+<body>
+    <div class="stage">
+        <input id = "hours" class="time-box" value = "00" maxlength="2">
+        <input id="minutes" class="time-box" value="25" maxlength="2">
+        <input id="seconds" class="time-box" value="00" maxlength="2">
+        <div id="done-message"> time's up!!!! you did it!!!</div>
+        <button id="buzzer"><img src="buzzer.webp" alt="Start / pause"
+
+            <div id="todo-box">
+                <div id="todo-row">
+                    <input id="todo-input" placeholder="write a task...">
+                    <button id = "todo-add>+</button>
+                </div>
+                <ul id="todo-list"></ul> 
+            </div>
+
+            <div id="music-box">
+                <img id="vinyl" src="vinyl.webp" alt="">
+                <div id="track-name"> 
+                </div>
+                <div id="prev-btn">&#9198;</button>
+                    <button id="play-btn">&#9654;</button>
+                    <button id="next-btn">&#9197;</button>>
+                </div>
+                <div id="seek-row">
+                    <span id="now-time"> 0:00</span>
+                    <input id ="sleek" type="range" value="0" min="0" max="100">
+                    <span id="total-time">0:00</span>
+                </div>
+                <audio id="audio"></audio> 
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+</html>

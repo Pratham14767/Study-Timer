@@ -1,0 +1,179 @@
+* { box-sizing: border-box; }
+body {
+    margin:0;
+    font-family: "Baloo 2", sans-serif;
+    background: #8fd650;
+}
+
+.stage {
+    position:relative;width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    background-image: url("design.webp");
+    background-size: 100% 100%;
+}
+
+.time-box {
+    position: absolute;
+    top: 41%;
+    width:16%;
+    height: 13%;
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 7vw;
+    font-weight: bold;
+    color: #0b4db5;
+    letter-spacing: 0.35em;
+    padding-lefet: 0.35em;
+}
+#hours { left: 17.5%; }
+#minutes { left: 38.5%;}
+#seconds { left: 59.8%; }
+.time-box:focus { background: rgba(255, 255, 255, 0.35); border-radius: 12px;}
+
+#done-message {
+    font-family: Caveat, cursive;
+    position:absolute;
+    left: 46%;
+    top: 32%;
+    transform: translaateX(-50%) rotate(-2deg);
+    font-size: 3vw;
+    font-weight: bold;
+    color: #f07d18;
+    white-space: nowrap;
+    display: none;
+}
+
+#buzzer {
+    position: absolute;
+    left: 39.4%;
+    top: 61%;
+    width: 12.9%;
+    height: 19.8%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+#buzzer img {
+    width:100%;
+    height:100%;
+    display: block;
+    transition: transform 0.08s;
+}
+#buzzer:active img,
+#buzzer.pressed img{
+    transform:translateY(6%) scaleY(0.92);
+}
+
+button { transition:transform 0.08s; cursor: pointer; }
+button:active {transform: scale(0.88); }
+
+#todo-box {
+    font-family: Caveat, cursive;
+    position:  absolute;
+    left: 79.5%;
+    top: 20.5%;
+    width:19.5%;
+    height: 23%;
+    display: flex;
+    flex-direction: column;
+}
+
+#todo-row {display: flex; gap:4px;}
+#todo-input {
+    flex: 1;
+    min-width: 0;
+    font-family: Caveat, cursive;
+    font-size: 1.55vw;
+    font-weight: bold;
+    padding: 2px 8px;
+    border: 3px solid #02184e;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+    outline: none;
+}
+#todo-add {
+    font-size: 1.6vw;
+    font-weight: bold;
+    color: white;
+    background: #f07d18;
+    border: 3px solid #02184e;
+    border-radius: 10px;
+    box-shadown: 0 4px 0 #02184e;
+    padding: 0 10px;
+}
+
+#todo-list {
+    list-style: none;
+    margin:6px 0 0;
+    padding: 0 28% 0 0;
+    overflow-y: auto;
+    flex:1;
+}
+#todo-list li {
+    display:flex;
+    align-items: center;
+    gap: 6 px;
+    font-size: 1.6vw;
+    font-weight: bold;
+    color: #02184e;
+    padding: 4px 0;
+    border-bottom: 2px dashed rgba(2,24,78,0.3);
+}
+#todo-list.task-text { flex: 1; word-break: break-word;}
+#todo-list .done .task-text { text-decoration: line-through; opacity: 0.5;}
+.check-btn, .delete-btn {
+    border: 2px solid #02184e;
+    border-radius: 8px;
+    font-weight: bold;
+    background: white;
+    box-shadow: 0 3px 0 #02184e;
+}
+.delete-btn { background: #e81e2b; color: white; border-radius: 50%;}
+
+#music-box {
+    position:absolute;
+    left: 75.6%;
+    top: 68.5%;
+    width: 24.4%;
+    height: 31.5%;
+    color: white;
+}
+#vinyl {
+    position: absolute;
+    left: 1%;
+    top: 6%;
+    width: 39%;
+    height: 53%;
+    cursor:pointer;
+}
+
+#vinyl.spinning { animation: spin 2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg);}}
+#track-name {
+    font-family: Caveat, cursive;
+    position: absolute;
+    left: 44%;
+    top: 10%;
+    font-size: 2vw;
+    font-weight: bold;
+    color: #f2cd8a;
+}
+#music-buttons {
+    position: absolute;
+    left: 0; right:0;
+    top: 60%;
+    display: flex;
+    justify-content: space-around;
+}
+#music-buttons button {
+    background: transparent;
+    border: none;
+    font-size: 2.4vw;
+    color: #f2cd8a;
+}
+#seek { flex: 1; accent-color: #e81e2b; cursor: pointer;}
